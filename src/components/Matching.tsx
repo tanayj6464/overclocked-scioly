@@ -4,24 +4,13 @@ import { Container, SectionHeading } from "./ui";
 export function Matching() {
   const [primaryName, secondaryName] = support.matchingSearchNames;
   const steps = [
-    <>
-      Make your contribution through BASE Overclocked&apos;s official{" "}
-      {support.donateUrl ? (
-        <a href={support.donateUrl} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-blue">
-          HCB fund
-        </a>
-      ) : (
-        <span className="font-semibold text-ink">HCB fund</span>
-      )}
-      .
-    </>,
-    <>Open your employer&apos;s charitable matching portal.</>,
+    <>Open your employer&apos;s charitable giving or matching portal.</>,
     <>
       Search for <strong className="font-semibold text-ink">{primaryName}</strong> or{" "}
       <strong className="font-semibold text-ink">{secondaryName}</strong>, depending on your
       employer&apos;s system.
     </>,
-    <>Submit the matching request and designate BASE Overclocked when possible.</>,
+    <>Submit the donation or matching request and designate BASE Overclocked when possible.</>,
   ];
 
   return (
@@ -31,8 +20,8 @@ export function Matching() {
           <div className="lg:col-span-4">
             <SectionHeading id="matching-title">Employer matching</SectionHeading>
             <p className="mt-6 max-w-[40ch] text-[17px] leading-[1.65] text-muted">
-              Many employers match charitable contributions. If yours does, you can request a
-              match after you give.
+              Many employers match or process charitable gifts through their own giving
+              portals. If yours does, you can give or request a match there.
             </p>
           </div>
 

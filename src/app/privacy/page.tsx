@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Container } from "@/components/ui";
-import { contact, site, support } from "@/content/site";
+import { contact, site } from "@/content/site";
 
-const updated = "September 29, 2026";
+const updated = "December 7, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How the ${site.legalName} website handles information, including email and donations made through HCB.`,
+  description: `How the ${site.legalName} website handles information, including email and donations.`,
   alternates: { canonical: "/privacy" },
   openGraph: {
     type: "website",
@@ -76,31 +76,16 @@ export default function PrivacyPage() {
                 </p>
               </Section>
 
-              <Section title="Donations through HCB">
+              <Section title="Donations and payments">
                 <p>
-                  Donations are processed by HCB, a fiscal sponsorship and banking platform operated
-                  by {support.fiscalSponsor}. When you donate, you provide payment and contact details
-                  directly to HCB and its payment processors, not to this website. HCB&apos;s privacy
-                  policy governs that information.
+                  This website does not process payments. Donors can send a payment by Venmo or
+                  Zelle, which are operated by third parties under their own privacy policies. We
+                  see only what those services show the recipient, such as the sender&apos;s name and
+                  the amount.
                 </p>
                 <p>
-                  HCB may share donation details, such as your name, email address, and donation
-                  amount, with the team so we can acknowledge your support. We do not publish donor
-                  names or amounts without permission.
-                </p>
-              </Section>
-
-              <Section title="Employer matching">
-                <p>
-                  Matching requests are made through your employer&apos;s own portal. Any information
-                  you submit there is handled by your employer and its matching provider.
-                </p>
-              </Section>
-
-              <Section title="Links to other sites">
-                <p>
-                  This site links to third-party services such as HCB. Their privacy practices are
-                  their own, so please review their policies when you visit them.
+                  Employer giving and matching requests are handled by your employer and its giving
+                  platform. We do not publish donor names or amounts without permission.
                 </p>
               </Section>
 

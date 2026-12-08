@@ -26,7 +26,7 @@ A competitive team with a verified state result: 6th overall at Oregon State 202
 
 ## Operating Context
 
-Support flows through Overclocked's official HCB (Hack Club Bank) fund. The Hack Foundation, a registered 501(c)(3), is the fiscal sponsor; Overclocked itself is not independently a 501(c)(3). Employer matching eligibility, limits, and procedures vary by employer.
+Support currently comes by Venmo or Zelle to 503-270-0463, or through employer giving and matching programs; the site links to no donation page. The Hack Foundation, a registered 501(c)(3), is the fiscal sponsor; Overclocked itself is not independently a 501(c)(3). Employer matching eligibility, limits, and procedures vary by employer.
 
 ## Capabilities and Constraints
 
@@ -48,7 +48,7 @@ Support flows through Overclocked's official HCB (Hack Club Bank) fund. The Hack
 - 2026 Oregon State: 6th overall. 2nd Bungee Drop, 2nd Helicopter, 3rd Boomilever, 3rd Robot Tour (4 state medals).
 - 23 events, 15 competitors, Division C, Beaverton, Oregon.
 - Suggested donation $250; employer matching may double an eligible gift. Never describe per-member costs or what a student pays to join.
-- Donation link: https://hcb.hackclub.com/donations/start/base-overclocked-science-olympiad-team
+- Payments: Venmo or Zelle to 503-270-0463, or employer giving/matching; contact team@overclockedscioly.org if those fail. No Hack Club/HCB link on the site for now.
 - Team email: team@overclockedscioly.org
 - Absences that must not be fabricated: student names, sponsors, emails, social links, donation URLs, school approvals, any awards beyond the list above, photography.
 

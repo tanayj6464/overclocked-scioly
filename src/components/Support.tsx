@@ -1,10 +1,9 @@
 import { contact, site, support } from "@/content/site";
-import { ButtonLink, Container, PendingButton } from "./ui";
+import { ButtonLink, Container } from "./ui";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export function Support() {
-  const hasDonate = support.donateUrl.length > 0;
   return (
     <section id="support" aria-labelledby="support-title" className="on-deep relative overflow-hidden bg-deep py-20 text-white sm:py-28">
       <Container className="relative">
@@ -43,43 +42,43 @@ export function Support() {
 
               <dl className="mt-8 border-t-[1.5px] border-ink">
                 <div className="border-b border-rule py-5">
-                  <dt className="font-display text-[17px] font-bold tracking-[-0.015em] text-ink">Donate</dt>
+                  <dt className="font-display text-[17px] font-bold tracking-[-0.015em] text-ink">
+                    {support.payment.methods.join(" or ")}
+                  </dt>
                   <dd className="mt-1.5 text-[15px] leading-[1.6] text-muted">
-                    Give securely through BASE Overclocked&apos;s official HCB fund.
+                    Send your payment to{" "}
+                    <span className="font-semibold text-ink tabular">{support.payment.phone}</span>.
+                  </dd>
+                </div>
+                <div className="border-b border-rule py-5">
+                  <dt className="font-display text-[17px] font-bold tracking-[-0.015em] text-ink">
+                    Employer giving and matching
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] leading-[1.6] text-muted">
+                    Give or request a match through your employer&apos;s charitable giving program.
+                    An eligible match can double your gift.
                   </dd>
                 </div>
                 <div className="py-5">
-                  <dt className="font-display text-[17px] font-bold tracking-[-0.015em] text-ink">Match your donation</dt>
+                  <dt className="font-display text-[17px] font-bold tracking-[-0.015em] text-ink">
+                    If those options don&apos;t work
+                  </dt>
                   <dd className="mt-1.5 text-[15px] leading-[1.6] text-muted">
-                    Many employers match charitable donations. An eligible match can double
-                    your gift.
+                    Contact us and we&apos;ll help you find another way to give.
                   </dd>
                 </div>
               </dl>
 
               <div className="mt-4 flex flex-col gap-3">
-                {hasDonate ? (
-                  <ButtonLink href={support.donateUrl} external className="w-full">
-                    Donate to BASE Overclocked
-                  </ButtonLink>
-                ) : (
-                  <PendingButton variant="primary" className="w-full">
-                    Donation link coming soon
-                  </PendingButton>
-                )}
-                <ButtonLink href="#matching" variant="outline" className="w-full">
+                <ButtonLink href="#matching" className="w-full">
                   Employer Matching
                 </ButtonLink>
+                {contact.email ? (
+                  <ButtonLink href={`mailto:${contact.email}`} variant="outline" className="w-full">
+                    Contact Us
+                  </ButtonLink>
+                ) : null}
               </div>
-
-              {contact.email ? (
-                <p className="mt-6 text-[14px] text-muted">
-                  Questions?{" "}
-                  <a href={`mailto:${contact.email}`} className="link-underline font-semibold text-blue">
-                    {contact.email}
-                  </a>
-                </p>
-              ) : null}
             </div>
           </div>
         </div>

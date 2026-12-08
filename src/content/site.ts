@@ -110,7 +110,11 @@ export const eventCategories: { name: string; description: string; note?: string
 export const support = {
   suggestedDonation: 250,
   fiscalSponsor: "The Hack Foundation",
-  donateUrl: "https://hcb.hackclub.com/donations/start/base-overclocked-science-olympiad-team",
+  /** Direct payments. Update here if the number or methods change. */
+  payment: {
+    phone: "503-270-0463",
+    methods: ["Venmo", "Zelle"],
+  },
   /** Search terms donors use in employer matching portals. */
   matchingSearchNames: ["The Hack Foundation", "BASE Overclocked"],
   uses: [
