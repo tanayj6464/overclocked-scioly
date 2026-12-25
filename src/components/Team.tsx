@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { members, photos, site, snapshot } from "@/content/site";
-import { Container, Phoenix, SectionHeading } from "./ui";
+import { ButtonLink, Container, Phoenix, SectionHeading } from "./ui";
 
 export function Team() {
   const competitors = snapshot.find((s) => s.label === "Competitors")?.value ?? "15";
@@ -25,6 +25,11 @@ export function Team() {
                 <dd className="font-display text-3xl font-bold tracking-[-0.04em] text-ink">C</dd>
               </div>
             </dl>
+            {members.length > 0 ? (
+              <ButtonLink href="/team" variant="outline" className="mt-6">
+                Meet Our Team
+              </ButtonLink>
+            ) : null}
           </div>
 
           <figure className="lg:col-span-7">
@@ -60,23 +65,6 @@ export function Team() {
             </div>
           </figure>
         </div>
-
-        {members.length > 0 ? (
-          <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-            {members.map((m) => (
-              <li key={m.name}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-sheet bg-sky">
-                  {m.photo ? (
-                    <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
-                  ) : null}
-                </div>
-                <p className="mt-3 font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">{m.name}</p>
-                {m.role ? <p className="text-[14px] text-muted">{m.role}</p> : null}
-                {m.events?.length ? <p className="mt-1 text-[13px] text-muted">{m.events.join(" · ")}</p> : null}
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </Container>
     </section>
   );

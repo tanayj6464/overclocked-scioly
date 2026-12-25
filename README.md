@@ -10,7 +10,7 @@ Almost everything lives in `src/content/site.ts`:
 - `results`, `snapshot`: competition results and headline stats.
 - `eventCategories[].events`: add event names per category; they appear automatically.
 - `sponsors`: add `{ name, logo, url }`; put logo files in `public/sponsors/`.
-- `members`: add `{ name, role, events, photo }` only with each member's permission; photos in `public/team/`.
+- `members`: the roster on `/team`, in display order. First name and last initial, only with each member's permission. To replace a headshot placeholder, add the file to `public/team/` and set `photo: "/team/file.jpg"`.
 - `photos.hero` / `photos.team`: set to a file in `public/photos/` to replace the drawn phoenix panels with real photos.
 - `contact.email`, `social`: empty values stay hidden.
 - `site.legalName` ("BASE Overclocked") is the formal name; `site.name` ("Overclocked") is the short brand.

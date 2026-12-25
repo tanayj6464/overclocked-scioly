@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation, site } from "@/content/site";
 import { ArrowIcon, Container, Phoenix } from "./ui";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -69,10 +71,11 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden min-[900px]:block">
           <ul className="flex items-center gap-8">
             {navigation.map((item) => (
-              <li key={item.id}>
+              <li key={item.href}>
                 <Link
-                  href={`/#${item.id}`}
-                  className="text-[15px] font-medium text-ink/80 transition-colors hover:text-blue"
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="text-[15px] font-medium text-ink/80 transition-colors hover:text-blue aria-[current=page]:text-blue"
                 >
                   {item.label}
                 </Link>
@@ -115,11 +118,12 @@ export function SiteHeader() {
           <nav aria-label="Mobile">
             <ul>
               {navigation.map((item) => (
-                <li key={item.id} className="border-b border-rule last:border-b-0">
+                <li key={item.href} className="border-b border-rule last:border-b-0">
                   <Link
-                    href={`/#${item.id}`}
+                    href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink"
+                    className="flex items-center justify-between py-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink aria-[current=page]:text-blue"
                   >
                     {item.label}
                     <ArrowIcon className="text-muted" />

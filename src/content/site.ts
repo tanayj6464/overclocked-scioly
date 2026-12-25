@@ -26,12 +26,13 @@ export const site = {
   alternateNames: ["Overclocked", "Overclocked Science Olympiad", "BASE Science Olympiad", "BASE Science Olympiad team"],
 };
 
-/** Section anchors used by the header, the divider-tab index, and the footer. */
+/** Header links. Section anchors live on the home page; the roster has its own page. */
 export const navigation = [
-  { id: "about", label: "About" },
-  { id: "results", label: "Results" },
-  { id: "events", label: "Events" },
-  { id: "support", label: "Support" },
+  { href: "/#about", label: "About" },
+  { href: "/#results", label: "Results" },
+  { href: "/#events", label: "Events" },
+  { href: "/team", label: "Team" },
+  { href: "/#support", label: "Support" },
 ] as const;
 
 /** Tabs in the sticky divider index (a superset of the header links). */
@@ -133,8 +134,32 @@ export const sponsors: Sponsor[] = [];
 
 export type Member = { name: string; role?: string; events?: string[]; photo?: string };
 
-/** TODO: add members only with their permission. Photos go in /public/team/. */
-export const members: Member[] = [];
+/**
+ * The roster on /team, shown in this order. First name and last initial only,
+ * and only with each member's permission. To replace a headshot placeholder,
+ * put the file in /public/team/ and add e.g. photo: "/team/tanay.jpg".
+ * Optional: role, events.
+ */
+export const members: Member[] = [
+  { name: "Tanay J.", role: "Captain" },
+  { name: "Ian K.", role: "Captain" },
+  { name: "Prithi T." },
+  { name: "Alvin M." },
+  { name: "Angelo F." },
+  { name: "Meryem Y." },
+  { name: "Sebastian T." },
+  { name: "Manu H." },
+  { name: "Parsa N." },
+  { name: "Sreshtav G." },
+  { name: "Devaansh T." },
+  { name: "Teju G." },
+  { name: "Kayla C." },
+  { name: "Vihaan K." },
+  { name: "Yik Hong L." },
+  { name: "Haswanth S." },
+  { name: "Astha K." },
+  { name: "Guy H." },
+];
 
 /** Photography slots. Set a path under /public to replace the drawn cover. */
 export const photos = {
