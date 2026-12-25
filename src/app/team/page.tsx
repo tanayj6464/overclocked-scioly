@@ -3,7 +3,7 @@ import Image from "next/image";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Container, Phoenix } from "@/components/ui";
-import { members, site } from "@/content/site";
+import { type Member, members, site } from "@/content/site";
 
 const description = `Meet the students of ${site.legalName}, the Science Olympiad team at ${site.school} in ${site.location}.`;
 
@@ -30,6 +30,35 @@ function HeadshotPlaceholder() {
     </svg>
   );
 }
+
+function MemberCard({ member: m }: { member: Member }) {
+  return (
+    <li>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sheet border border-rule bg-sky">
+        {m.photo ? (
+          <Image
+            src={m.photo}
+            alt={`Headshot of ${m.name}`}
+            fill
+            sizes="(min-width: 1024px) 180px, (min-width: 640px) 25vw, 50vw"
+            className="object-cover"
+          />
+        ) : (
+          <HeadshotPlaceholder />
+        )}
+      </div>
+      <p className="mt-3 font-display text-[18px] font-semibold leading-tight tracking-[-0.025em] text-ink">
+        {m.name}
+      </p>
+      {m.role ? <p className="mt-1 text-[14px] font-medium text-blue">{m.role}</p> : null}
+      {m.events?.length ? <p className="mt-1 text-[14px] text-muted">{m.events.join(", ")}</p> : null}
+    </li>
+  );
+}
+
+/** Captains sit on their own row above the rest of the roster. */
+const captains = members.filter((m) => m.role === "Captain");
+const others = members.filter((m) => m.role !== "Captain");
 
 export default function TeamPage() {
   return (
@@ -65,32 +94,20 @@ export default function TeamPage() {
             >
               {site.season} roster
             </h2>
-            <ul className="mt-5 grid grid-cols-2 gap-x-5 gap-y-9 border-t-[1.5px] border-ink pt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-11 lg:grid-cols-6">
-              {members.map((m) => (
-                <li key={m.name}>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-sheet border border-rule bg-sky">
-                    {m.photo ? (
-                      <Image
-                        src={m.photo}
-                        alt={`Headshot of ${m.name}`}
-                        fill
-                        sizes="(min-width: 1024px) 180px, (min-width: 640px) 33vw, 50vw"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <HeadshotPlaceholder />
-                    )}
-                  </div>
-                  <p className="mt-3 font-display text-[18px] font-semibold leading-tight tracking-[-0.025em] text-ink">
-                    {m.name}
-                  </p>
-                  {m.role ? <p className="mt-1 text-[14px] font-medium text-blue">{m.role}</p> : null}
-                  {m.events?.length ? (
-                    <p className="mt-1 text-[14px] text-muted">{m.events.join(", ")}</p>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5 space-y-9 border-t-[1.5px] border-ink pt-8 sm:space-y-11">
+              {[captains, others].map((group, i) =>
+                group.length > 0 ? (
+                  <ul
+                    key={i}
+                    className="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-11 lg:grid-cols-6"
+                  >
+                    {group.map((m) => (
+                      <MemberCard key={m.name} member={m} />
+                    ))}
+                  </ul>
+                ) : null,
+              )}
+            </div>
           </section>
         </Container>
       </main>
